@@ -1,50 +1,43 @@
 #!/usr/bin/env python3
-"""Snooze excuse: the message nobody can unsend.
+"""Snooze excuse v2: the meter is still running.
 
-The excuse is built as a tightening chain, not a list. A sleepy
-person is bargaining with an alarm, so the first beat has to sound
-like something mumbled into a pillow: a plain request for five more
-minutes, with a please on it. Everything after that is the reason
-the request is not laziness but damage control. Something already
-happened while the speaker was asleep, somebody else already acted
-on it, and waking up now cannot undo any of it. That irreversibility
-is the comic engine: the alarm is being asked to wait, not because
-the bed is warm, but because the morning has already been processed
-by other people and systems into a version of events where the
-speaker was never really available in the first place.
+Version 1 of this entry stacked institutions: a sleep app, a boss,
+an announcement, a fraud. The blind round ranked it 3,915th of
+4,279, and the lesson from the sibling alarm-clock contest was
+plain — the winning line kept one metaphor alive from the first
+word to the last, with the clock itself doing the damage, while
+stacked office machinery made the reader do homework before the
+punch arrived. So this version throws the office away and keeps
+exactly one vehicle on stage: a taxi.
 
-The middle beats therefore escalate by consequence rather than by
-volume. Each clause closes a door the previous clause opened: a
-misreading becomes a record, the record becomes somebody else's
-decision, and the decision becomes a fact the speaker now has to
-live inside. The numbers in the line are anchors for that chain.
-A clock time marks when the damage was done, a count marks how
-often it has happened, and the five minutes being begged for are
-measured against both. None of the numbers is decoration; remove
-one and the chain loses either its origin or its weight.
+The alarm is the meter. That single choice does all the work.
+A meter starts at a specific time, so 6:30 is not decoration, it
+is when the fare began. A meter charges for waiting, so every
+snooze adding nine minutes to the fare is the snooze button
+translated into money the sleeper can feel leaving. And a taxi
+ride has a destination, which is where the last beat turns: the
+passenger has been paying for half an hour of travel and still
+has not said where they are going, because they are, in fact,
+still in bed. The five minutes being begged for are not laziness
+in this frame; they are the passenger asking the driver to keep
+the meter running a little longer while they work up the nerve
+to name a destination that is, embarrassingly, just the floor
+beside the bed.
 
-The final beat reinterprets the whole situation instead of merely
-ending it. Snooze is normally a delay, a small loan of minutes
-against the morning. Here the delay has already been spent by
-other people: messages have been taken, decisions announced,
-availability declared on the speaker's behalf. So the last clause
-renames the speaker's position. They are not refusing to get up.
-They are the one person everyone, including the alarm, is now
-waiting on, and the five minutes are the last quiet moment before
-they have to call back into a morning that started without them.
-That reversal, the sleeper as the bottleneck of a day already in
-motion, is where the laugh sits, and it lands in the final words
-so a half-awake reader gets it in one breath.
+Three devices, one chain: the meter running since 6:30, the fare
+rising nine minutes at a time, and the missing destination as
+the reinterpretation that renames the whole ride. Nothing enters
+the line that is not part of the taxi, nobody else is awake in
+it, and a half-asleep reader gets it in one breath, which is
+the only breath a snooze excuse is ever read in.
 
-Mechanically, this program assembles the line from its beats,
-checks it against the gate (one line of UTF-8 text, 1 to 200
-characters, not only whitespace), and writes it with no trailing
-newline to entry.txt inside the directory named by the
-MAKEFUN_OUTPUT_DIR environment variable, defaulting to /output.
-The file is chmodded to 0644 so the grader can read it whatever
-user the sandbox runs as. Standard library only, no network, no
-randomness: the same excuse every run, which is more than the
-speaker can say for their mornings.
+Mechanically, the program assembles the sentence from its named
+parts, validates it against the gate (one line of UTF-8, 1 to
+200 characters, not only whitespace), and writes it without a
+trailing newline to entry.txt inside MAKEFUN_OUTPUT_DIR,
+defaulting to /output, chmodded 0644 for the grader. Standard
+library only, no network, no randomness: the same fare every
+run, which is more than the passenger can say for their route.
 """
 
 import os
@@ -52,14 +45,14 @@ import stat
 import sys
 from pathlib import Path
 
-# The beats of the chain, in order: the mumbled request, the
-# misreading, the other party acting on it, and the reinterpretation
-# that renames the speaker's place in the morning.
-BEATS = {
+# The ride, in order: the mumbled request, the meter, the fare,
+# and the destination that was never given. Named parts, not a
+# positional list, so each beat keeps its job when read alone.
+RIDE = {
     "request": "Five more minutes",
-    "misreading": 'my sleep app told my boss I was "up and productive" at 6:30',
-    "escalation": "he already announced my promotion in the team chat",
-    "punch": "waking now would be my first act of fraud in the new role.",
+    "meter": "you're a taxi meter that's been running since 6:30",
+    "fare": "every snooze adds nine minutes to the fare",
+    "destination": "I still haven't told you where we're going.",
 }
 
 GATE_MIN = 1
@@ -67,15 +60,15 @@ GATE_MAX = 200
 
 
 def build_line() -> str:
-    """Join the beats into the single excuse sentence."""
+    """Join the parts of the ride into the single excuse sentence."""
     return (
-        BEATS["request"]
+        RIDE["request"]
         + " — "
-        + BEATS["misreading"]
+        + RIDE["meter"]
         + ", "
-        + BEATS["escalation"]
+        + RIDE["fare"]
         + ", and "
-        + BEATS["punch"]
+        + RIDE["destination"]
     )
 
 
